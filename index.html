@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offroad Legends</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🏁</span> OFFROAD <b>LEGENDS</b></div>
+      <div class="wallet">🪙 <span id="coinBalance">0</span></div>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">THE ULTIMATE HILL CLIMB</div>
+            <h1>CONQUER<br><span>THE WILD.</span></h1>
+            <p>Start your engine. Explore wild tracks. Master every hill.</p>
+            <button id="startEngine" class="primary-btn">START ENGINE <span>➜</span></button>
+            <button id="openGarage" class="secondary-btn">OPEN GARAGE</button>
+          </div>
+          <div class="hero-art">
+            <div class="sun"></div>
+            <div class="hero-mountain m1"></div>
+            <div class="hero-mountain m2"></div>
+            <div class="hero-car">🚙</div>
+          </div>
+        </div>
+        <div class="home-stats">
+          <div><strong>3</strong><span>WORLDS</span></div>
+          <div><strong>4</strong><span>UPGRADES</span></div>
+          <div><strong>∞</strong><span>ADVENTURE</span></div>
+        </div>
+      </section>
+
+      <section id="worldScreen" class="screen">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">CHOOSE YOUR DESTINATION</div>
+            <h2>SELECT WORLD</h2>
+          </div>
+          <button class="back-btn" data-back="homeScreen">← BACK</button>
+        </div>
+        <div class="world-grid">
+          <button class="world-card selected" data-world="hills">
+            <div class="world-art hills-art"><span>🌲</span><span>⛰️</span><span>🌲</span></div>
+            <div class="world-info"><strong>GREEN HILLS</strong><small>Rolling hills • Easy</small></div>
+            <span class="world-check">✓</span>
+          </button>
+          <button class="world-card" data-world="desert">
+            <div class="world-art desert-art"><span>🌵</span><span>☀️</span><span>🏜️</span></div>
+            <div class="world-info"><strong>RED DESERT</strong><small>Dunes • Medium</small></div>
+            <span class="world-check">✓</span>
+          </button>
+          <button class="world-card" data-world="snow">
+            <div class="world-art snow-art"><span>❄️</span><span>🏔️</span><span>🌲</span></div>
+            <div class="world-info"><strong>SNOW VALLEY</strong><small>Ice roads • Hard</small></div>
+            <span class="world-check">✓</span>
+          </button>
+        </div>
+        <div class="world-footer">
+          <div><span class="eyebrow">SELECTED TRACK</span><h3 id="selectedWorldName">GREEN HILLS</h3></div>
+          <button id="startRace" class="primary-btn race-btn">START RACE <span>➜</span></button>
+        </div>
+      </section>
+
+      <section id="garageScreen" class="screen">
+        <div class="section-heading">
+          <div><div class="eyebrow">YOUR VEHICLE</div><h2>THE GARAGE</h2></div>
+          <button class="back-btn" data-back="homeScreen">← BACK</button>
+        </div>
+        <div class="garage-layout">
+          <div class="garage-preview">
+            <div class="garage-light"></div>
+            <canvas id="garageCanvas" width="700" height="300"></canvas>
+            <div class="vehicle-name">TRAILBLAZER <span>4X4</span></div>
+            <p>Built for rough terrain.</p>
+          </div>
+          <div class="upgrade-panel">
+            <h3>VEHICLE UPGRADES</h3>
+            <div class="upgrade-row"><div><b>⚙️ Engine</b><small>Better acceleration</small></div><button data-upgrade="engine">UPGRADE <span id="engineCost">100</span> 🪙</button></div>
+            <div class="upgrade-row"><div><b>🛞 Tyres</b><small>More grip on hills</small></div><button data-upgrade="tyres">UPGRADE <span id="tyresCost">100</span> 🪙</button></div>
+            <div class="upgrade-row"><div><b>〰️ Suspension</b><small>Smoother landings</small></div><button data-upgrade="suspension">UPGRADE <span id="suspensionCost">100</span> 🪙</button></div>
+            <div class="upgrade-row"><div><b>⛽ Fuel Tank</b><small>Longer journeys</small></div><button data-upgrade="fuel">UPGRADE <span id="fuelCost">100</span> 🪙</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen">
+        <div class="game-top">
+          <button id="exitRace" class="small-btn">✕ EXIT</button>
+          <div class="track-label" id="trackLabel">GREEN HILLS</div>
+          <button id="pauseGame" class="small-btn">Ⅱ PAUSE</button>
+        </div>
+        <div class="hud">
+          <div class="gauge"><small>SPEED</small><strong><span id="speedValue">0</span><i>KM/H</i></strong><div class="meter"><span id="speedBar"></span></div></div>
+          <div class="gauge"><small>RPM</small><strong id="rpmValue">0</strong><div class="meter orange"><span id="rpmBar"></span></div></div>
+          <div class="gauge"><small>FUEL</small><strong id="fuelValue">100%</strong><div class="meter green"><span id="fuelBar"></span></div></div>
+          <div class="gauge"><small>NITRO</small><strong id="nitroValue">100%</strong><div class="meter blue"><span id="nitroBar"></span></div></div>
+          <div class="gauge"><small>GEAR</small><strong id="gearValue">1</strong><div class="gauge-sub">AUTO</div></div>
+          <div class="gauge"><small>TEMP</small><strong id="tempValue">75°</strong><div class="meter orange"><span id="tempBar"></span></div></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas"></canvas>
+          <div class="game-toast" id="gameToast">READY TO RACE!</div>
+        </div>
+        <div class="race-stats">
+          <div>DISTANCE <b><span id="distanceValue">0</span> m</b></div>
+          <div>SCORE <b id="scoreValue">0</b></div>
+          <div>COINS <b>🪙 <span id="runCoins">0</span></b></div>
+        </div>
+        <div class="mobile-controls">
+          <button id="balanceLeft">↶</button>
+          <button id="brakeControl">◀ BRAKE</button>
+          <button id="jumpControl">⬆ JUMP</button>
+          <button id="gasControl">GAS ▶</button>
+          <button id="balanceRight">↷</button>
+          <button id="nitroControl">⚡</button>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay">
+        <div class="dialog"><div class="eyebrow">TAKE A BREAK</div><h2>RACE PAUSED</h2><button id="resumeGame" class="primary-btn">RESUME</button><button id="restartGame" class="secondary-btn">RESTART</button><button id="pauseExit" class="secondary-btn">EXIT TO MENU</button></div>
+      </section>
+
+      <section id="resultOverlay" class="overlay">
+        <div class="dialog"><div class="eyebrow">RACE COMPLETE</div><h2 id="resultTitle">GREAT DRIVE!</h2><div class="result-number"><span id="resultDistance">0</span><small>METRES</small></div><p>Score: <b id="resultScore">0</b></p><p>Coins earned: <b id="resultCoins">0</b> 🪙</p><button id="raceAgain" class="primary-btn">RACE AGAIN</button><button id="resultMenu" class="secondary-btn">MAIN MENU</button></div>
+      </section>
+    </main>
+    <footer>OFFROAD LEGENDS <span>•</span> BUILT FOR ADVENTURE</footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
