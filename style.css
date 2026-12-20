@@ -1,0 +1,109 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{--bg:#101719;--panel:#1a2527;--panel2:#223033;--text:#f4f4e9;--muted:#9baaa5;--lime:#c7f36b;--orange:#ff9b45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+#app{max-width:1400px;margin:auto;padding:0 28px}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:25px;letter-spacing:1.5px}
+.brand b{color:var(--lime)}
+.brand-icon{margin-right:8px}
+.wallet{background:var(--panel);padding:11px 18px;border-radius:30px;font-weight:800;color:var(--lime)}
+.screen{display:none;min-height:calc(100vh - 130px);padding:34px 0}
+.screen.active{display:block}
+.hero{min-height:520px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;overflow:hidden}
+.hero-copy{position:relative;z-index:2;padding:30px 0}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;color:var(--lime)}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(64px,9vw,118px);line-height:.83;letter-spacing:-2px;margin:22px 0}
+h1 span{color:var(--lime)}
+.hero-copy p{color:var(--muted);max-width:390px;line-height:1.7;margin-bottom:28px}
+.primary-btn,.secondary-btn,.back-btn,.small-btn{border:0;font-weight:900;letter-spacing:1px}
+.primary-btn{background:var(--lime);color:#18211a;padding:16px 24px;border-radius:7px;min-width:190px;box-shadow:0 5px 0 #789b38;transition:.15s}
+.primary-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.primary-btn span{float:right;margin-left:24px}
+.secondary-btn{background:#ffffff12;color:var(--text);padding:14px 20px;border-radius:7px;margin-left:10px}
+.hero-art{height:420px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#9dd1c5,#e8bd81 78%,#8b9b58 78%)}
+.sun{position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe4a0;right:16%;top:50px;box-shadow:0 0 60px #ffe4a0aa}
+.hero-mountain{position:absolute;bottom:22%;width:0;height:0;border-left:240px solid transparent;border-right:240px solid transparent;border-bottom:250px solid #607e70}
+.m1{left:-100px}.m2{right:-120px;border-bottom-color:#405d55;border-left-width:270px;border-right-width:270px}
+.hero-car{position:absolute;bottom:13%;left:34%;font-size:115px;filter:drop-shadow(0 15px 8px #25332888);transform:scaleX(-1)}
+.home-stats{display:flex;gap:70px;border-top:1px solid #ffffff20;padding:26px 0}
+.home-stats div{display:flex;flex-direction:column;gap:4px}
+.home-stats strong{font:800 32px 'Barlow Condensed';color:var(--lime)}
+.home-stats span{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+h2{font:900 48px 'Barlow Condensed';margin:7px 0 0;letter-spacing:1px}
+.back-btn{background:#ffffff12;padding:12px 18px;border-radius:6px}
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.world-card{position:relative;text-align:left;padding:0;background:var(--panel);border:2px solid transparent;border-radius:12px;overflow:hidden;transition:.2s}
+.world-card.selected{border-color:var(--lime);box-shadow:0 0 0 3px #c7f36b20}
+.world-art{height:190px;display:flex;align-items:center;justify-content:space-around;font-size:58px;position:relative}
+.hills-art{background:linear-gradient(#a8d5c4,#e2d39b 65%,#73935b 65%)}
+.desert-art{background:linear-gradient(#f4b76e,#f5d48b 65%,#b96f43 65%)}
+.snow-art{background:linear-gradient(#a9d8e9,#edf6f7 65%,#8bb2bd 65%)}
+.world-info{padding:18px;display:flex;flex-direction:column;gap:7px}
+.world-info strong{font:800 24px 'Barlow Condensed';letter-spacing:1px}
+.world-info small{color:var(--muted)}
+.world-check{display:none;position:absolute;right:14px;top:14px;background:var(--lime);color:#18211a;width:27px;height:27px;border-radius:50%;text-align:center;line-height:27px;font-weight:900}
+.world-card.selected .world-check{display:block}
+.world-footer{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding:22px;background:var(--panel);border-radius:10px}
+.world-footer h3{font:800 25px 'Barlow Condensed';margin:5px 0 0}
+.race-btn{min-width:210px}
+.garage-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.garage-preview,.upgrade-panel{background:var(--panel);border-radius:12px;padding:22px}
+.garage-preview{position:relative;overflow:hidden;background:linear-gradient(#293d3c,#182425)}
+.garage-light{position:absolute;left:10%;right:10%;top:10px;height:180px;background:radial-gradient(ellipse,#ffffff15,transparent 70%)}
+#garageCanvas{width:100%;height:auto;position:relative}
+.vehicle-name{font:900 30px 'Barlow Condensed';letter-spacing:1px}
+.vehicle-name span{color:var(--lime)}
+.garage-preview p{color:var(--muted);margin:6px 0}
+.upgrade-panel h3{font:800 25px 'Barlow Condensed';margin-bottom:18px}
+.upgrade-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid #ffffff16;gap:12px}
+.upgrade-row div{display:flex;flex-direction:column;gap:5px}
+.upgrade-row small{color:var(--muted);font-size:11px}
+.upgrade-row button{border:1px solid #c7f36b66;background:#c7f36b12;color:var(--lime);padding:10px;border-radius:5px;font-size:10px;font-weight:900}
+.game-screen{padding-top:14px!important}
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.small-btn{background:#ffffff12;border-radius:5px;padding:9px 14px;font-size:11px}
+.track-label{font:800 20px 'Barlow Condensed';letter-spacing:2px;color:var(--lime)}
+.hud{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}
+.gauge{background:var(--panel);padding:10px 12px;border-radius:7px;min-width:0}
+.gauge small{font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:800}
+.gauge strong{display:block;font:800 24px 'Barlow Condensed';margin:4px 0}
+.gauge strong i{font:700 9px Inter;color:var(--muted)}
+.meter{height:5px;background:#ffffff16;border-radius:5px;overflow:hidden}
+.meter span{height:100%;width:0;display:block;background:var(--lime);transition:width .1s}
+.meter.orange span{background:var(--orange)}.meter.green span{background:#7bdc9b}.meter.blue span{background:#70c9ff}
+.gauge-sub{font-size:9px;color:var(--muted)}
+.canvas-wrap{position:relative;border-radius:10px;overflow:hidden;background:#9bc9bd}
+#gameCanvas{display:block;width:100%;height:clamp(260px,45vw,440px)}
+.game-toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#172321cc;padding:8px 15px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:2px;pointer-events:none}
+.race-stats{display:flex;justify-content:space-around;padding:13px;background:var(--panel);margin-top:9px;border-radius:7px;font-size:10px;letter-spacing:1px;color:var(--muted)}
+.race-stats b{color:var(--lime);margin-left:7px}
+.mobile-controls{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.mobile-controls button{background:#263537;border:1px solid #ffffff22;border-radius:8px;padding:13px 17px;font-weight:900;touch-action:none}
+#gasControl{background:var(--lime);color:#192218}
+#jumpControl{background:#d18b43;color:#1d1d1d}
+#nitroControl{color:#70c9ff}
+.overlay{display:none;position:fixed;inset:0;background:#080e0edb;z-index:20;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.dialog{width:min(420px,100%);background:var(--panel);border:1px solid #ffffff22;border-radius:15px;padding:32px;text-align:center;box-shadow:0 25px 80px #0008}
+.dialog h2{margin:10px 0 22px}
+.dialog .primary-btn,.dialog .secondary-btn{display:block;width:100%;margin:10px 0}
+.result-number{font:900 60px 'Barlow Condensed';color:var(--lime)}
+.result-number small{display:block;font:800 10px Inter;letter-spacing:3px;color:var(--muted)}
+.dialog p{color:var(--muted)}
+footer{border-top:1px solid #ffffff18;padding:18px 0;color:#71817b;font-size:9px;letter-spacing:2px}
+footer span{color:var(--lime);padding:0 8px}
+@media(max-width:800px){
+ #app{padding:0 14px}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:45px 0 10px}.hero-art{height:260px;margin:20px 0}
+ .hero-mountain{border-left-width:170px;border-right-width:170px;border-bottom-width:170px}.hero-car{font-size:85px}
+ .home-stats{gap:35px}.world-grid{grid-template-columns:1fr}.world-art{height:130px}
+ .world-footer{gap:15px;align-items:flex-start;flex-direction:column}.race-btn{width:100%}
+ .garage-layout{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,1fr)}
+ .mobile-controls{gap:5px;flex-wrap:wrap}.mobile-controls button{padding:13px 11px;flex:1;min-width:65px}
+ .race-stats{font-size:9px}.section-heading h2{font-size:38px}
+}
